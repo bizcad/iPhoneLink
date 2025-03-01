@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.33808.371
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "iPhoneLink", "iPhoneLink\iPhoneLink.csproj", "{AB0E837F-02AA-4E74-A8CD-B1EA99673728}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FromiPhone", "FromiPhone\FromiPhone.csproj", "{C1399F01-05B0-412A-B3C8-4E1DEE26E6B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClipboardInteraction", "ClipboardInteraction\ClipboardInteraction.csproj", "{0BAA3C01-FC55-450E-8A65-CFC6DCD52A10}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AB0E837F-02AA-4E74-A8CD-B1EA99673728}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB0E837F-02AA-4E74-A8CD-B1EA99673728}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB0E837F-02AA-4E74-A8CD-B1EA99673728}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB0E837F-02AA-4E74-A8CD-B1EA99673728}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C1399F01-05B0-412A-B3C8-4E1DEE26E6B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1399F01-05B0-412A-B3C8-4E1DEE26E6B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1399F01-05B0-412A-B3C8-4E1DEE26E6B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1399F01-05B0-412A-B3C8-4E1DEE26E6B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0BAA3C01-FC55-450E-8A65-CFC6DCD52A10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0BAA3C01-FC55-450E-8A65-CFC6DCD52A10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0BAA3C01-FC55-450E-8A65-CFC6DCD52A10}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0BAA3C01-FC55-450E-8A65-CFC6DCD52A10}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BD26A6DF-F77E-4488-BBDA-F103567D47AF}
+	EndGlobalSection
+EndGlobal
