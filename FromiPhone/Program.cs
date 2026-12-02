@@ -14,21 +14,4 @@
  *   
  */
 
-using System.ComponentModel;
-using System.Runtime.InteropServices;
-using System.Text;
-FileInfo info = new(@"E:\iCouldDrive\iCloudDrive\iPhoneText.txt");
-string contents = string.Empty;
-if (info.Exists)
-{
-    using StreamReader reader = new(info.FullName);
-    contents = reader.ReadToEnd();
-    reader.Close();
-    ClipboardInteraction.WindowsClipboard.SetText(contents);
-    Console.WriteLine(contents);
-    Thread.Sleep(1000);
-}
-else
-{
-    throw new FileNotFoundException(info.FullName);
-}
+return ClipboardInteraction.TextTransfer.Run(args, receiveFromPhone: true);

@@ -13,23 +13,4 @@
  *   https://github.com/MrM40/WitWinClipboard/tree/main
  *   
  */
-using System.ComponentModel;
-using System.Runtime.InteropServices;
-using System.Text;
-
-FileInfo info = new(@"E:\iCouldDrive\iCloudDrive\PCText.txt");
-var link = ClipboardInteraction.WindowsClipboard.GetText();
-if (link != null && link.Length > 0)
-{
-    string p = link.Trim();
-    if (info.Exists)
-    {
-        info.Delete();
-    }
-    using StreamWriter writer = new(info.FullName);
-    writer.Write(p);
-    writer.Flush();
-    writer.Close();
-}
-Console.WriteLine(link);
-Thread.Sleep(500);
+return ClipboardInteraction.TextTransfer.Run(args, receiveFromPhone: false);

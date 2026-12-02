@@ -11,11 +11,6 @@ namespace ClipboardInteraction
 
         public static string? GetText()
         {
-            //if (!IsClipboardFormatAvailable(cfUnicodeText))
-            //{
-            //    return null;
-            //}
-
             TryOpenClipboard();
 
             return InnerGet();
@@ -30,12 +25,11 @@ namespace ClipboardInteraction
 
         static void InnerSet(string text)
         {
-            EmptyClipboard();
             IntPtr hGlobal = default;
             try
             {
-                var bytes = (text.Length + 1) * 2;
-                hGlobal = Marshal.AllocHGlobal(bytes);
+                var bytes = checked((text.Length + 1) * 2);
+                hGlobal = GlobalAlloc(0x0042, (nuint)bytes);
 
                 if (hGlobal == default)
                 {
@@ -58,6 +52,11 @@ namespace ClipboardInteraction
                     GlobalUnlock(target);
                 }
 
+                if (!EmptyClipboard())
+                {
+                    ThrowWin32();
+                }
+
                 if (SetClipboardData(cfUnicodeText, hGlobal) == default)
                 {
                     ThrowWin32();
@@ -69,7 +68,7 @@ namespace ClipboardInteraction
             {
                 if (hGlobal != default)
                 {
-                    Marshal.FreeHGlobal(hGlobal);
+                    GlobalFree(hGlobal);
                 }
 
                 CloseClipboard();
@@ -82,27 +81,33 @@ namespace ClipboardInteraction
 
             IntPtr pointer = default;
             try
-            {                
+            {
+                if (!IsClipboardFormatAvailable(cfUnicodeText))
+                {
+                    return null;
+                }
+
                 handle = GetClipboardData(cfUnicodeText);
                 if (handle == default)
                 {
-                    return null;
+                    ThrowWin32();
                 }
 
                 pointer = GlobalLock(handle);
                 if (pointer == default)
                 {
-                    return null;
+                    ThrowWin32();
                 }
 
-                var size = GlobalSize(handle);
-                var buff = new byte[size];
+                int size = checked((int)GlobalSize(handle));
+                if (size == 0)
+                {
+                    ThrowWin32();
+                }
 
-                Marshal.Copy(pointer, buff, 0, size);
-
-                
-                return Encoding.Unicode.GetString(buff).TrimEnd('\0');
-                
+                string text = Marshal.PtrToStringUni(pointer, size / 2) ?? string.Empty;
+                int terminator = text.IndexOf('\0');
+                return terminator >= 0 ? text[..terminator] : text;
             }
             finally
             {
@@ -118,9 +123,15 @@ namespace ClipboardInteraction
         static void TryOpenClipboard()
         {
             var num = 10;
+            IntPtr owner = GetConsoleWindow();
+            if (owner == default)
+            {
+                throw new InvalidOperationException("A console window is required to access the clipboard.");
+            }
+
             while (true)
             {
-                if (OpenClipboard(default))
+                if (OpenClipboard(owner))
                 {
                     break;
                 }
@@ -165,11 +176,21 @@ namespace ClipboardInteraction
         [return: MarshalAs(UnmanagedType.Bool)]
         static extern bool CloseClipboard();
 
-        [DllImport("user32.dll")]
+        [DllImport("user32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
         static extern bool EmptyClipboard();
 
-        [DllImport("Kernel32.dll", SetLastError = true)]
-        static extern int GlobalSize(IntPtr hMem);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern nuint GlobalSize(IntPtr hMem);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern IntPtr GlobalAlloc(uint flags, nuint bytes);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern IntPtr GlobalFree(IntPtr hMem);
+
+        [DllImport("kernel32.dll")]
+        static extern IntPtr GetConsoleWindow();
 #pragma warning restore SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
     }
 }
